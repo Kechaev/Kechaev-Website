@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ivan Kechaev portfolio</title>
+<meta name="claude:search" content="Single-page developer portfolio with two interactive demos: the Ketchup programming language IDE and a volleyball rotation and score tracker. Dark modern layout with desktop-style app windows that tilt with the cursor.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#0f172a;--card:#1a2540;--text:#94a3b8;--head:#e2e8f0;--accent:#5eead4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px at var(--mx,30%) var(--my,10%),#1e293b,transparent) fixed,var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}
+h1,h2,h3{color:var(--head);line-height:1.2}a{color:var(--accent)}
+.wrap{max-width:1340px;margin:auto;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+header{position:sticky;top:0;align-self:start;height:100vh;padding:64px 0 40px;display:flex;flex-direction:column}header h1{margin:0;font-size:2rem}
+nav a{display:block;text-decoration:none;color:var(--text);text-transform:uppercase;font-size:.75rem;letter-spacing:.12em;margin:14px 0}nav a:hover{color:var(--accent)}
+main{padding:64px 0}section{margin-bottom:80px;scroll-margin-top:24px}
+.tag{display:inline-block;background:#134e4a;color:var(--accent);border-radius:99px;padding:1px 12px;font-size:.78rem;margin-right:6px}
+.note{font-size:.84rem;border-left:3px solid var(--accent);padding-left:10px}
+.stage{perspective:1400px;margin:18px 0 8px;overflow-x:auto;padding:10px 4px 18px}
+.win{width:900px;margin:auto;border-radius:9px;overflow:hidden;box-shadow:0 30px 60px #0009;transition:transform .15s ease-out;line-height:1.3}
+.bar{display:flex;justify-content:space-between;padding:6px 12px;font:13px "Segoe UI",system-ui,sans-serif}
+.win button{font:inherit;cursor:pointer}
+@media(max-width:850px){.wrap{display:block}header{position:static;height:auto;padding:40px 0 0}nav{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.win{transition:none}}
+
+.wrap{padding:0 72px}
+.rail{position:fixed;bottom:0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:20px;width:64px}
+.rail::after{content:"";width:1px;height:80px;background:var(--text)}
+.social{left:8px;font-size:1.35rem}.mail{right:8px}
+.mail span,.mail a{writing-mode:vertical-rl;font:.8rem ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--text);text-decoration:none}
+.social a,.social span{color:var(--text);transition:.2s}.social a:hover{color:var(--accent);transform:translateY(-3px)}.social span{opacity:.45}
+@media(max-width:850px){.wrap{padding:0 20px 24px}.rail{position:static;width:auto;flex-direction:row;justify-content:center;flex-wrap:wrap;padding:16px}.rail::after{display:none}.mail span,.mail a{writing-mode:horizontal-tb}}
+.layer{display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.photo{grid-row:1;aspect-ratio:4/5;border-radius:14px;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(135deg,#134e4a,#334155);color:var(--head);box-shadow:14px 14px 0 -2px #0f172a,14px 14px 0 0 var(--accent)}
+.over{grid-row:1;z-index:1;background:#1a2540d9;backdrop-filter:blur(10px);border:1px solid #ffffff1a;border-radius:14px;padding:24px 28px;box-shadow:0 20px 50px #0008}
+.over h2{margin-top:0}
+.hero .photo{grid-column:7/12}.hero .over{grid-column:1/8;align-self:end;margin-bottom:36px}
+.about .photo{grid-column:1/6}.about .over{grid-column:5/13;margin-top:70px}
+@media(max-width:700px){.layer{display:block}.over{position:relative;margin:-50px 12px 0 !important}.photo{max-width:360px;margin:auto}}
+
+.mono{font-family:ui-monospace,Consolas,monospace;color:var(--accent)}
+.wrap{display:block;max-width:1120px}main{padding-top:110px}section{scroll-margin-top:90px}
+.top{position:fixed;inset:0 0 auto;height:auto;z-index:20;display:flex;flex-direction:row;justify-content:space-between;align-items:center;padding:14px 32px;background:#0f172ae6;backdrop-filter:blur(8px)}
+.top>a{text-decoration:none;font-size:1.2rem;font-weight:700}
+.top nav{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.top nav a{margin:0;text-transform:none;letter-spacing:0;font:.82rem ui-monospace,Consolas,monospace;color:var(--head)}
+.top b,.num b{color:var(--accent);font-family:ui-monospace,Consolas,monospace;font-weight:400}
+.cvbtn{display:inline-block;border:1px solid var(--accent);border-radius:4px;background:none;color:var(--accent);padding:8px 16px;font:.82rem ui-monospace,Consolas,monospace;text-decoration:none;cursor:pointer}
+.cvbtn:hover{background:#5eead41a}
+.num{display:flex;align-items:center;gap:10px}.num::after{content:"";height:1px;width:220px;max-width:30%;background:#334155;margin-left:10px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:0}.hero .tl{font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--text);margin:8px 0}
+#cv{width:min(720px,92vw);max-height:85vh;border:0;border-radius:8px;padding:28px 36px;color:#111;background:#fff}#cv h2,#cv h3{color:#111}#cv h3{border-bottom:1px solid #999}#cv::backdrop{background:#000b}.cvclose{float:right}
+@media(max-width:850px){.top{position:static;flex-direction:column;gap:10px}.top nav{display:flex;justify-content:center;gap:14px}main{padding-top:24px}.wrap{padding:0 16px 24px}}
+
+/* Ketchup IDE */
+#ide{background:#f0f0f0;color:#000;font:13px "Segoe UI",system-ui,sans-serif}#ide .bar{background:#fff}
+.menu{display:flex;gap:6px;padding:5px 8px;background:#f5f5f5;border-bottom:1px solid #ccc;flex-wrap:wrap}
+.menu button,.menu select,#dlg button{border:1px solid #adadad;background:#e8e8e8;padding:3px 12px;font:inherit}
+.ed{display:flex;height:300px;background:#fff;margin:6px;border:1px solid #999;font:14px/20px Consolas,Menlo,monospace}
+#gut{width:40px;text-align:right;padding:6px;color:#191970;background:#f7f7f7;white-space:pre;overflow:hidden}
+.code{position:relative;flex:1}.code pre,.code textarea{position:absolute;inset:0;margin:0;padding:6px;font:inherit;white-space:pre;overflow:auto;border:0;tab-size:4}
+.code textarea{background:transparent;color:transparent;caret-color:#000;resize:none;width:100%}
+#con{margin:6px;height:150px;overflow:auto;background:#e4e4e4;border:1px solid #999;padding:8px;font:13px/18px Consolas,Menlo,monospace;white-space:pre-wrap}
+#dlg{display:none;margin:6px;padding:8px;background:#fff;border:2px solid #0078d7;gap:8px;align-items:center}#dlg input{flex:1}
+.c{color:gray;font-style:italic}.s{color:green}.p{color:purple}.a{color:#ff69b4}.o{color:#ff8c00}.b{color:#00008b}.t{color:#008b8b}.r{color:#8b0000}
+
+/* Volleyball tracker */
+#vb{background:#12151a;color:#fff;font:13px "Segoe UI",system-ui,sans-serif}#vb .bar{background:#fff;color:#000}
+#vb button{border:0;background:#2e333a;color:#fff;border-radius:2px}
+#vb .menu{background:#1b1f23;border-color:#000}#vb .menu label{margin-right:14px}
+.score{display:flex;justify-content:space-between;align-items:center;background:#1b1f23;border-bottom:5px solid #000;padding:8px 12px;height:140px}
+.score>button{width:40px;height:40px}.mid{display:grid;grid-template-columns:36px 100px 40px 100px 36px;text-align:center;align-items:center;gap:0 8px}
+.big{color:#ffa500;font-size:48px;font-weight:700}.st{color:#ffa500;font-size:11px;font-weight:700;height:15px}
+.cols{display:grid;grid-template-columns:240px 1fr 240px;height:620px}
+.side{padding:8px 10px;overflow:auto}.side h4{font-size:24px;font-weight:400;margin:6px 0}
+.roster{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pl{text-align:center}
+#vb .face{width:76px;height:64px;font-size:11px;font-weight:700;border:3px solid transparent}
+#vb .sub{font-size:9px;font-weight:700;color:#ffa500;width:76px}#vb .sub.on{background:#ffa500;color:#000}
+.courtbg{background:#0586c7;border-inline:5px solid #000;display:flex;justify-content:center;align-items:center;position:relative}
+.outer{position:relative;width:300px;height:600px}.lines{position:absolute;inset:20px 30px;background:#fff}
+.play{position:absolute;inset:25px 35px;background:#cb8e71}
+.play i{position:absolute;left:0;right:0;height:2px;background:#fff}
+.ic{position:absolute;width:48px;height:48px;margin:-24px;border-radius:50%;display:grid;place-items:center;color:#000;font-weight:700;border:5px solid transparent;transition:left .3s,top .3s}
+.ic.pulse{animation:pl 1s ease-in-out infinite alternate}@keyframes pl{to{border-color:#3f3f3f}}
+.ball{position:absolute;font-size:22px}
+#info p{font-size:17px;margin:8px 0}
+#msg{display:none;position:absolute;inset:80px 180px;background:#f0f0f0;color:#000;padding:16px;overflow:auto;z-index:5;box-shadow:0 10px 40px #000}
+#msg pre{font-size:12px}
+</style></head><body>
+<div class="rail social">
+<a href="https://github.com/Kechaev" target="_blank" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+<a href="https://www.linkedin.com/in/ivankechaev" target="_blank" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+<a href="https://www.instagram.com/ivan_kechaev/" target="_blank" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a href="https://www.youtube.com/@vketchup" target="_blank" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+<a href="https://t.me/IvanKechaev" target="_blank" aria-label="Telegram" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+<a href="https://discord.com/users/1135884113891573790" target="_blank" aria-label="Discord" title="Discord"><i class="fa-brands fa-discord"></i></a>
+</div>
+<div class="rail mail"><span>VKechaevv@gmail.com</span></div>
+<header class="top"><a class="mono" href="#home">&lt;IK/&gt;</a><nav>
+<a href="#about"><b>00.</b> About</a><a href="#ketchup"><b>01.</b> Ketchup</a><a href="#volley"><b>02.</b> Volleyball</a><a href="#experience"><b>03.</b> Experience</a><a href="#contact"><b>04.</b> Contact</a>
+<button class="cvbtn">Resume</button></nav></header>
+<dialog id="cv"><form method="dialog"><button class="cvclose">Close</button></form>
+<h2>Ivan Kechaev</h2><p>Bishop's Stortford | <a>+44 7724 226542</a> | <a href="mailto:Vkechaevv@gmail.com">VKechaevv@gmail.com</a> | <a ref="https://www.github.com/Kechaev" target="_blank">github.com/Kechaev</a> | <a ref="https://www.linkedin.com/in/ivankechaev/ target="_blank>linkedin.com/in/ivankechaev/</a></p>
+<h3>Profile</h3><p>Second-year Computer Science student seeking a summer 2027 internship.</p>
+<h3>Education</h3><p><b>BSc Computer Science</b>, University of Southampton, 2025-2028. Year 1: 2:1<br><b>Modules</b>: Mathematics I (1:1), Programming I (2:1), Computer Systems (2:1), Data Management (1:1), Mathematics II (1:1), Programming II (1:1), Algorithmics (2:1)</p>
+<p><b>A Levels</b>, TBSHS, 2023-2025. Grades: AAA<br><b>Subjects</b>: Computer Science, Further Mathematics, Mathematics</p>
+
+<h3>Technical skills</h3>
+<p><b>Languages: </b>C#, Python, Java, JavaScript, Haskell, C, Markup, LaTeX</p>
+<p><b>Tools: </b>Git, WPF/WinForms, Node.js, VS Code, Linux CMD, GitHub</p>
+
+<h3>Projects</h3>
+<p><b>Ketchup: programming language and IDE</b> (C# & WinForms, A-level NEA, 2024 to 2025)</p><ul><li>Designed and built an interpreted imperative programming language.</li><li>Created a better alternative to Python for transitioning from block-based languages (Scratch and Google Blockly) to text-based ones.</li><li>Tested the application in multiple controlled lessons with year groups ranging from Year 7 to Year 9. Using the results to further iterate the project.</li></ul>
+<p><b>Volleyball match tracker</b> (C# & WPF)</p><ul><li>Designed a visual volleyball rotation tracker, handling the complex rotation rules and edge cases in the rulebooks.</li></ul>
+
+<h3>Experience</h3>
+<p><b>Delivery Expert</b>, Domino's Pizza, Jun 2026 - Aug 2026</p><ul><li>Served customers accurately during busy periods, whilst working as a team with other co-workers.</li><li>Handled cash-based transactions, handled customer complaints and resolved customer queries.</li></ul>
+<p><b>Assistant Primary School Teacher</b>, Hillmead Primary School, Work Experience 2024</p><ul><li>Delivered an ICT lesson to a Year 4 class, explaining basic sequential thinking and reasoning.</li><li>Supported pupils in Year 2 lessons, helping them with maths and other subjects.</li><li>Demonstrated a good ability to explain technical ideas to non-technical people.</li></ul>
+<p><b>Front Counter Worker</b>, McDonald's, Stansted Airport, Dec 2023 - May 2024</p><ul><li>Served customers accurately during busy periods, whilst working as a team with other co-workers.</li><li>Handled cash-based transactions, handled customer complaints and resolved customer queries.</li></ul></dialog>
+
+<div class="wrap">
+<main>
+<section id="home" class="layer hero"><div class="photo"><img width="370" src="images/SecondRSSNight2026Photo.jpg" alt="Formal Image" style="border-radius: 10px;"></div>
+<div class="over"><p class="mono">Hi, my name is</p><h1>Ivan Kechaev.</h1><h2 class="tl">I built my own programming language.</h2><p>I'm a Computer Science student looking for a summer 2027 internship.</p><p><a class="cvbtn" href="#ketchup">Try it out</a></p></div></section>
+
+<section id="about" class="layer about"><div class="photo"><img width="360" src="images/RussiaEstoniaRiverBorderPhoto.jpg" alt="Informal Image" style="border-radius: 10px;"></div>
+<div class="over"><h2 class="num"><b>00.</b> About me</h2><p>I am a Russian Computer Science student studing at the University of Southampton at the moment. I am deeply passionate about furthering myself in the IT sphere.</p><p>I built Ketchup, a programming language and IDE in C#. I've also made a volleyball match tracker using the WPF framework. Both are playable below.</p></div></section>
+
+<section id="ketchup"><h2 class="num"><b>01.</b> Ketchup: language and IDE</h2><span class="tag">C#</span><span class="tag">Windows Forms</span><span class="tag">A-level NEA</span>
+<p>A beginner-friendly language with English-like syntax, syntax highlighting and plain error messages.</p>
+<p class="note">Converted from C# (WinForms) to the web by Claude. This demo covers the core language; functions and some IDE features are not included, and behaviour may differ from the original.</p>
+<div class="stage"><div class="win" id="ide">
+<div class="bar"><span>🍅 Ketchup IDE</span><span>— ▢ ✕</span></div>
+<div class="menu"><button id="go">▶ Run</button><button id="stop">■ Stop</button><button id="clr">Clear console</button><select id="ex" aria-label="Example program"></select></div>
+<div class="ed"><div id="gut"></div><div class="code"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" aria-label="Ketchup code"></textarea></div></div>
+<form id="dlg"><b id="q"></b><input id="ans" aria-label="Program input"><button>OK</button></form>
+<div id="con" aria-live="polite"></div>
+</div></div></section>
+
+<section id="volley"><h2 class="num"><b>02.</b> Volleyball match tracker</h2><span class="tag">C#</span><span class="tag">WPF</span>
+<p>Tracks scores, sets, serve, rotations, libero swaps and substitutions.</p>
+<p class="note">Converted from C# (WPF) to the web by Claude. Players here are made up, and photos and flags are left out.</p>
+<div class="stage"><div class="win" id="vb">
+<div class="bar"><span>MainWindow</span><span>— ▢ ✕</span></div>
+<div class="menu"><label>Match format <select id="fmt"><option value="3">Best of 5</option><option value="2">Best of 3</option></select></label><label><input type="checkbox" id="to15" checked> Final set to 15</label><label><input type="checkbox" id="cap"> Cap score at 30</label></div>
+<div class="score"><button id="rs" title="Reset match">×</button><div class="mid">
+<span></span><b>TEAM 1<div class="st" id="st1"></div></b><span></span><b>TEAM 2<div class="st" id="st2"></div></b><span></span>
+<button id="add1" aria-label="Point to team 1">+1</button><span class="big" id="s1"></span><span>-</span><span class="big" id="s2"></span><button id="add2" aria-label="Point to team 2">+1</button>
+<span></span><b id="t1"></b><span></span><b id="t2"></b><span></span>
+<span></span><span></span><span id="srv" style="color:#e04040"></span><span></span><span></span></div>
+<button id="undo" title="Undo last point">⟲</button></div>
+<div class="cols">
+<div class="side"><h4>Team 1</h4><div class="roster" id="r1"></div><h4>Team 2</h4><div class="roster" id="r2"></div></div>
+<div class="courtbg"><button id="swap" title="Swap first serve" style="position:absolute;top:10px;right:10px;width:34px;height:34px">🏐</button>
+<div class="outer"><div class="lines"></div><div class="play" id="play"><i style="top:33.3%"></i><i style="top:50%;height:3px;margin-top:-1px"></i><i style="top:66.6%"></i></div>
+<button id="rot1" title="Rotate team 1" style="position:absolute;left:0;top:12px;width:24px">⟳</button><button id="rot2" title="Rotate team 2" style="position:absolute;right:0;bottom:12px;width:24px">⟳</button></div></div>
+<div class="side" id="info"><h4>Player Info</h4><p>Click a player.</p></div>
+</div>
+<div id="msg"><div id="mtxt"></div><button id="mok">OK</button></div>
+</div></div></section>
+
+<section id="experience"><h2 class="num"><b>03.</b> Experience</h2>
+<h3>Delivery Expert, Domino's</h3><p>Delivered orders, resolved order errors with customers and closed the store.</p>
+<h3>Assistant Primary School Teacher</h3><p>Delivered a Year 4 ICT lesson and helped in Year 2 lessons. Learnt to better explain technical concepts to non-technical people.</p></section>
+<section id="contact"><h2 class="num"><b>04.</b> Contact</h2><p>Phone №: <a ref="">+44 7724 226542</a></p><p>Email: <a href="mailto:vkechaevv@gmail.com">VKechaevv@gmail.com</a></section>
+</main></div>
+<script>
+// Browser re-implementation of a subset of Ketchup
+const KEYWORDS=new Set("CREATE SET ADD TAKE AWAY MULTIPLY DIVIDE GET THE REMAINDER OF IF ELSE COUNT WITH FROM GOING UP DOWN BY WHILE DO REPEAT TO THEN INPUT MESSAGE OR AND NOT END PRINT RETURN TIMES DIVIDED RAISE POWER REMOVE SORT SWAP LENGTH EQUAL GREATER LESS THAN TRUE FALSE FOR EACH IN AS FUNCTION PROCEDURE INPUTS".split(" "));
+function lex(src){
+  return src.split("\n").map((text,n)=>{
+    const out=[],re=/\s*(#.*|"[^"]*"?|\d+(\.\d+)?|[A-Za-z_]\w*|<>|<=|>=|[-+*\/%^()\[\],=<>]|\S)/g;let m;
+    while((m=re.exec(text))){const s=m[1];if(s[0]==="#")break;
+      if(s[0]==='"'){if(s.length<2||!s.endsWith('"'))fail(n,'String does not have a " to end on');out.push({t:"str",v:s.slice(1,-1)})}
+      else if(/^\d/.test(s))out.push({t:"num",v:+s});
+      else if(/^[A-Za-z_]/.test(s)){const u=s.toUpperCase();out.push(KEYWORDS.has(u)?{t:"key",v:u}:{t:"var",v:u})}
+      else if(/^(<>|<=|>=|[-+*\/%^()\[\],=<>])$/.test(s))out.push({t:"op",v:s});
+      else fail(n,"Unknown symbol "+s);}
+    return {n,tok:out};
+  }).filter(l=>l.tok.length);
+}
+function fail(n,msg,type="SYNTAX"){throw new Error(`${type} ERROR on Line ${n+1}: ${msg}.`)}
+
+function parse(lines){
+  let at=0;
+  const is=(l,i,v)=>l&&l.tok[i]&&l.tok[i].t!=="str"&&l.tok[i].v===v;
+  function block(ender){
+    const body=[];
+    while(at<lines.length){
+      const l=lines[at];
+      if(ender&&is(l,0,"END")){if(!is(l,1,ender))fail(l.n,`Expected END ${ender}`);at++;return body}
+      at++;body.push(statement(l));
+    }
+    if(ender)fail(lines[lines.length-1].n,`Missing END ${ender}`);
+    return body;
+  }
+  function statement(l){
+    let i=0;const t=l.tok,n=l.n;
+    const eat=v=>{if(!is(l,i,v))fail(n,`Missing "${v}"`);i++};
+    const opt=v=>is(l,i,v)?(i++,true):false;
+    const name=()=>{const x=t[i];if(!x||x.t!=="var")fail(n,x?`"${x.v}" cannot be used as a variable name`:"No variable found");i++;return x.v};
+    const done=s=>{if(i<t.length)fail(n,`Unknown token "${t[i].v}"`);s.n=n;return s};
+    const bin=(next,ops)=>()=>{let a=next();while(t[i]&&t[i].t!=="str"&&ops.includes(t[i].v)){const op=t[i++].v;a={k:"bin",op,a,b:next()}}return a};
+    function atom(){
+      const x=t[i++];if(!x)fail(n,"Expression is incomplete");
+      if(x.t==="num"||x.t==="str")return{k:"lit",v:x.v};
+      if(x.v==="TRUE"||x.v==="FALSE")return{k:"lit",v:x.v==="TRUE"};
+      if(x.t==="var"){if(opt("[")){const at_=expr();eat("]");return{k:"idx",name:x.v,i:at_}}return{k:"var",name:x.v}}
+      if(x.v==="("){const e=expr();eat(")");return e}
+      if(x.v==="-")return{k:"neg",a:atom()};
+      if(x.v==="["){const items=[];if(!opt("]")){do items.push(expr());while(opt(","));eat("]")}return{k:"list",items}}
+      if(x.v==="LENGTH"){eat("OF");return{k:"len",name:name()}}
+      if(x.v==="INPUT"){eat("WITH");eat("MESSAGE");return{k:"input",msg:expr()}}
+      fail(n,`Unexpected "${x.v}"`);
+    }
+    const pow=bin(atom,["^"]),mul=bin(pow,["*","/","%"]),sum=bin(mul,["+","-"]);
+    function cmp(){
+      const a=sum();let op=null;
+      if(t[i]&&["=","<>","<",">","<=",">="].includes(t[i].v)&&t[i].t==="op")op=t[i++].v;
+      else if(opt("EQUAL")){opt("TO");op="="}
+      else if(opt("GREATER")){opt("THAN");op=">"}
+      else if(opt("LESS")){opt("THAN");op="<"}
+      return op?{k:"bin",op,a,b:sum()}:a;
+    }
+    const not=()=>opt("NOT")?{k:"not",a:not()}:cmp();
+    const expr=bin(bin(not,["AND"]),["OR"]);
+    const first=t[i++].v;
+    switch(first){
+      case"PRINT":{const parts=[expr()];while(i<t.length)parts.push(expr());return done({k:"print",parts})}
+      case"CREATE":{const v=name();return done({k:"set",name:v,e:{k:"lit",v:""}})}
+      case"SET":{const v=name();let ix=null;if(opt("[")){ix=expr();eat("]")}eat("TO");return done({k:"set",name:v,ix,e:expr()})}
+      case"ADD":{const e=expr();eat("TO");return done({k:"mod",op:"+",name:name(),e})}
+      case"TAKE":{eat("AWAY");const e=expr();eat("FROM");return done({k:"mod",op:"-",name:name(),e})}
+      case"MULTIPLY":{const v=name();eat("BY");return done({k:"mod",op:"*",name:v,e:expr()})}
+      case"DIVIDE":{const v=name();eat("BY");return done({k:"mod",op:"/",name:v,e:expr()})}
+      case"GET":{opt("THE");eat("REMAINDER");if(!opt("OF"))eat("FROM");const v=name();eat("DIVIDED");eat("BY");return done({k:"mod",op:"%",name:v,e:expr()})}
+      case"RAISE":{const v=name();eat("TO");eat("THE");eat("POWER");opt("OF");return done({k:"mod",op:"^",name:v,e:expr()})}
+      case"SORT":return done({k:"sort",name:name()});
+      case"IF":{
+        const branches=[];let cond=expr();eat("THEN");done({});let other=null;
+        branches.push({cond,body:block("IF")});
+        while(is(lines[at],0,"ELSE")){
+          const e=lines[at++];
+          if(is(e,1,"IF")){const sub=statement({n:e.n,tok:e.tok.slice(1),head:true});branches.push(...sub.branches);other=sub.other;break}
+          other=block("IF");break;
+        }
+        return {k:"if",branches,other,n};
+      }
+      case"COUNT":{eat("WITH");const v=name();eat("FROM");const a=expr();eat("TO");const b=expr();let dir=1,step={k:"lit",v:1};
+        if(opt("GOING")){if(opt("DOWN"))dir=-1;else eat("UP");if(opt("BY"))step=expr()}else if(opt("BY"))step=expr();
+        done({});return{k:"count",name:v,a,b,dir,step,body:block("COUNT"),n}}
+      case"WHILE":{const cond=expr();opt("THEN");opt("DO");done({});return{k:"while",cond,body:block("WHILE"),n}}
+      case"REPEAT":{const times=expr();eat("TIMES");done({});return{k:"repeat",times,body:block("REPEAT"),n}}
+      case"DO":{done({});const body=block("DO"),l2=lines[at++];
+        if(!is(l2,0,"REPEAT")||!is(l2,1,"IF"))fail(n,'DO needs "REPEAT IF condition" after END DO');
+        const c=statement({n:l2.n,tok:[{t:"key",v:"IF"},...l2.tok.slice(2),{t:"key",v:"THEN"}],cond:true});return{k:"dowhile",cond:c.cond,body,n}}
+      case"FUNCTION":case"PROCEDURE":fail(n,"Functions are not supported in this web demo");
+      default:fail(n,`Unknown keyword "${first}"`);
+    }
+  }
+  // helper forms used for ELSE IF and REPEAT IF
+  const full=statement;
+  statement=function(l){
+    if(l.cond){const s=full({n:l.n,tok:[{t:"key",v:"PRINT"},...l.tok.slice(1,-1)]});return{cond:s.parts[0]}}
+    return full(l);
+  };
+  return block(null);
+}
+
+async function run(src,io){
+  const vars=new Map();let steps=0,line=0;
+  const tick=async()=>{if(++steps>200000)fail(line,"Stopped after too many steps. Is there an endless loop?","RUNTIME");if(steps%2000===0){await new Promise(r=>setTimeout(r));if(io.stopped())throw new Error("Stopped.")}};
+  const get=v=>{if(!vars.has(v))fail(line,`Variable ${v} has not been set`,"LOGIC");return vars.get(v)};
+  const show=v=>Array.isArray(v)?"["+v.map(show).join(", ")+"]":typeof v==="boolean"?String(v).toUpperCase():String(v);
+  const num=v=>{if(typeof v!=="number")fail(line,`"${show(v)}" is not a number`,"LOGIC");return v};
+  const slot=(a,i)=>{if(!Array.isArray(a)||!Number.isInteger(i)||i<0||i>=a.length)fail(line,"List index is out of range","LOGIC");return i};
+  function math(op,a,b){
+    if(op==="=")return a===b; if(op==="<>")return a!==b;
+    if(op==="AND")return !!(a&&b); if(op==="OR")return !!(a||b);
+    if(op==="+"&&Array.isArray(a))return a.concat([b]);
+    if(op==="+"&&(typeof a==="string"||typeof b==="string"))return show(a)+show(b);
+    if(op==="-"&&Array.isArray(a)){const c=a.slice(),i=c.indexOf(b);if(i>=0)c.splice(i,1);return c}
+    num(a);num(b);
+    if((op==="/"||op==="%")&&b===0)fail(line,"Cannot divide by zero","LOGIC");
+    return {"+":()=>a+b,"-":()=>a-b,"*":()=>a*b,"/":()=>a/b,"%":()=>a%b,"^":()=>a**b,"<":()=>a<b,">":()=>a>b,"<=":()=>a<=b,">=":()=>a>=b}[op]();
+  }
+  async function ev(e){
+    await tick();
+    switch(e.k){
+      case"lit":return e.v;
+      case"var":return get(e.name);
+      case"idx":{const a=get(e.name),i=await ev(e.i);return a[slot(a,i)]}
+      case"neg":return -num(await ev(e.a));
+      case"not":return !(await ev(e.a));
+      case"len":return get(e.name).length;
+      case"list":{const a=[];for(const x of e.items)a.push(await ev(x));return a}
+      case"input":{const s=await io.input(show(await ev(e.msg)));return s.trim()!==""&&!isNaN(s)?+s:s}
+      case"bin":{const v=math(e.op,await ev(e.a),await ev(e.b));if(typeof v==="string"&&v.length>5000||Array.isArray(v)&&v.length>5000)fail(line,"Value grew too large","RUNTIME");return v}
+    }
+  }
+  async function exec(body){
+    for(const s of body){
+      line=s.n;await tick();
+      if(s.k==="print"){let o="";for(const p of s.parts)o+=show(await ev(p));io.print(o)}
+      else if(s.k==="set"){if(s.ix){const a=get(s.name),i=await ev(s.ix);a[slot(a,i)]=await ev(s.e)}else vars.set(s.name,await ev(s.e))}
+      else if(s.k==="mod"){vars.set(s.name,math(s.op,get(s.name),await ev(s.e)))}
+      else if(s.k==="sort"){const a=get(s.name);if(!Array.isArray(a))fail(line,"SORT needs a list","LOGIC");a.sort((x,y)=>x>y?1:x<y?-1:0)}
+      else if(s.k==="if"){let hit=false;for(const b of s.branches)if(await ev(b.cond)){hit=true;await exec(b.body);break}if(!hit&&s.other)await exec(s.other)}
+      else if(s.k==="count"){const a=num(await ev(s.a)),b=num(await ev(s.b)),st=num(await ev(s.step))*s.dir;if(!st)fail(line,"Step cannot be zero","LOGIC");for(let v=a;st>0?v<=b:v>=b;v+=st){vars.set(s.name,v);await tick();await exec(s.body)}}
+      else if(s.k==="while"){while(await ev(s.cond))await exec(s.body)}
+      else if(s.k==="dowhile"){do{await exec(s.body)}while(await ev(s.cond))}
+      else if(s.k==="repeat"){const n=num(await ev(s.times));for(let i=0;i<n;i++){await tick();await exec(s.body)}}
+    }
+  }
+  await exec(parse(lex(src)));
+}
+
+</script>
+<script>
+const $=id=>document.getElementById(id);
+/* ---- IDE ---- */
+const EX={
+"Count and repeat":'# Counting loop\nCOUNT WITH i FROM 1 TO 10\n  PRINT i\nEND COUNT\n\nREPEAT 3 TIMES\n  PRINT "Hello"\nEND REPEAT',
+"Even or odd (input)":'SET n TO INPUT WITH MESSAGE "Enter a whole number"\nSET r TO n\nGET THE REMAINDER OF r DIVIDED BY 2\nIF r = 0 THEN\n  PRINT n " is even"\nEND IF\nELSE\n  PRINT n " is odd"\nEND IF',
+"Bubble sort":'SET a TO [5,2,9,1,7]\nCOUNT WITH i FROM 0 TO LENGTH OF a - 2\n  COUNT WITH j FROM 0 TO LENGTH OF a - i - 2\n    IF a[j] > a[j+1] THEN\n      SET t TO a[j]\n      SET a[j] TO a[j+1]\n      SET a[j+1] TO t\n    END IF\n  END COUNT\nEND COUNT\nPRINT a',
+"Spot the error":'SET x TO 5\nIF x > 3\n  PRINT x\nEND IF'};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const groups={p:"print input message with length of sort swap",a:"set create add take away multiply divide get remainder raise remove",o:"count while do repeat if else function procedure then as times not and or",b:"true false",t:"to from going up down by the power divided in",r:"end return"};
+const cls={};for(const k in groups)groups[k].split(" ").forEach(w=>cls[w]??=k);
+function paint(){
+  const v=$("src").value;
+  $("hl").innerHTML=v.replace(/(#.*)|("[^"\n]*"?)|([A-Za-z_]\w*)|([&<])/g,(m,c,s,w,x)=>c?`<span class="c">${esc(c)}</span>`:s?`<span class="s">${esc(s)}</span>`:w?(cls[w.toLowerCase()]?`<span class="${cls[w.toLowerCase()]}">${w}</span>`:w):esc(x))+"\n";
+  $("gut").textContent=v.split("\n").map((_,i)=>i+1).join("\n");sync();
+}
+function sync(){$("hl").scrollTop=$("gut").scrollTop=$("src").scrollTop;$("hl").scrollLeft=$("src").scrollLeft}
+$("src").oninput=paint;$("src").onscroll=sync;
+for(const k in EX)$("ex").add(new Option(k));
+$("ex").onchange=()=>{$("src").value=EX[$("ex").value];paint()};
+let job=0,answer=null;
+const log=s=>{const c=$("con");if(c.childNodes.length>500)c.firstChild.remove();c.append(s+"\n");c.scrollTop=c.scrollHeight};
+function halt(){job++;$("dlg").style.display="none";if(answer){answer("");answer=null}}
+$("go").onclick=async()=>{halt();const me=job;$("con").textContent="";
+  try{await run($("src").value,{print:s=>{if(me===job)log(s)},stopped:()=>me!==job,
+    input:q=>new Promise((res,rej)=>{if(me!==job)return rej(new Error("Stopped."));$("q").textContent=q;$("ans").value="";$("dlg").style.display="flex";$("ans").focus({preventScroll:true});answer=s=>me===job?res(s):rej(new Error("Stopped."))})})}
+  catch(e){if(me===job)log(e.message)}};
+$("dlg").onsubmit=e=>{e.preventDefault();$("dlg").style.display="none";const a=answer;answer=null;a&&a($("ans").value)};
+$("stop").onclick=()=>{halt();log("Stopped.")};$("clr").onclick=()=>$("con").textContent="";
+$("src").value=EX["Count and repeat"];paint();
+
+/* ---- Tracker (logic ported from MainWindow.xaml.cs) ---- */
+const COL={Setter:"#d2b450",Outside:"#6e8b5e",Middle:"#a65a5a",Opposite:"#c48a4e",Libero:"#5c82a6"};
+const mk=(t,names)=>["Setter","Outside","Middle","Opposite","Outside","Middle","Libero"].map((pos,i)=>({t,name:names[i],pos,no:[1,11,7,5,10,6,2][i],h:[186,191,201,196,189,199,174][i]}));
+const squads=[mk(0,["Simeon Nikolov","Alex Nikolov","Dmitry Lyzik","Ilya Kazachenkov","Dmitry Volkov","Roman Romanovskiy","Ilya Fedorov"]),mk(1,["Pavel Pankov","Denis Bogdan","Ilya Vlasov","Maxim Saposhkov","Omar Kurbanov","Dmitry Zhuk","Sergey Melkozerov"])];
+// court positions as % of playing area, in zone order 1..6
+const POS=[[[17,17],[17,42],[50,42],[83,42],[83,17],[50,17]],[[83,83],[83,58],[50,58],[17,58],[17,83],[50,83]]];
+let G,hist,sel=null,pend=null;
+const lib=t=>squads[t][6];
+function initialLibero(t){for(const i of[0,4,5])if(G.z[t][i].pos==="Middle"){G.bench[t]=G.z[t][i];G.z[t][i]=lib(t);return}}
+function newZones(){G.z=squads.map(s=>s.slice(0,6));G.bench=[null,null];initialLibero(0);initialLibero(1)}
+function reset(){G={score:[0,0],sets:[0,0],serve:0,log:[],done:[],finals:[],status:["",""],over:false};newZones();hist=[];pend=null}
+const rotate=z=>z.push(z.shift());
+function exitLibero(t){if(G.bench[t]&&G.z[t][3]===lib(t)){G.z[t][3]=G.bench[t];G.bench[t]=null}}
+const need=()=>+$("fmt").value;
+function point(t){
+  if(G.over)return;
+  hist.push(structuredClone({score:G.score,serve:G.serve,status:G.status,log:G.log,z:G.z.map(z=>z.map(p=>squads[p.t].indexOf(p))),bench:G.bench.map(p=>p?squads[p.t].indexOf(p):-1)}));
+  const o=1-t;
+  if(G.serve!==t){
+    if(!G.bench[o]&&G.z[o][0].pos==="Middle"){G.bench[o]=G.z[o][0];G.z[o][0]=lib(o)}
+    rotate(G.z[t]);exitLibero(t);G.serve=t;
+  }
+  G.score[t]++;G.log.push(`${t?" ":"x"} | ${t?"x":" "} | ${G.score[0]}-${G.score[1]}`);
+  const target=G.sets[0]+G.sets[1]+1===need()*2-1&&$("to15").checked?15:25,cap=$("cap").checked;
+  const a=G.score[t],b=G.score[o];
+  if((a>=target&&a-b>=2)||(cap&&a===30)){
+    G.sets[t]++;G.finals.push(G.score.join("-"));G.done.push(G.log);G.log=[];G.score=[0,0];G.status=["",""];newZones();hist=[];
+    if(G.sets[t]===need()){G.over=true;show(`<h3 style="color:#000">Team ${t+1} wins the match!</h3><pre>${G.done.map((s,i)=>`Set ${i+1}:\nA | B | Score\n${s.join("\n")}`).join("\n")}\nFinal Score:\nTeam 1 ${G.sets[0]}:${G.sets[1]} Team 2\n${G.finals.join(" ")}</pre>`)}
+  }else{
+    const sp=i=>(G.score[i]>=target-1&&G.score[i]>G.score[1-i])||(cap&&G.score[i]===29);
+    G.status=[0,1].map(i=>sp(i)?(G.sets[i]===need()-1?"Match Point":"Set Point"):"");
+  }
+  draw();
+}
+function undo(){const r=hist.pop();if(!r)return;Object.assign(G,{score:r.score,serve:r.serve,status:r.status,log:r.log,z:r.z.map((z,t)=>z.map(i=>squads[t][i])),bench:r.bench.map((i,t)=>i<0?null:squads[t][i])});draw()}
+function show(html,yes){$("mtxt").innerHTML=html;$("msg").style.display="block";$("mok").onclick=()=>{$("msg").style.display="none"}}
+const icons=[];
+for(let t=0;t<2;t++)for(let i=0;i<6;i++){const d=document.createElement("div");d.className="ic";d.style.left=POS[t][i][0]+"%";d.style.top=POS[t][i][1]+"%";$("play").append(d);icons.push(d)}
+const balls=[0,1].map(t=>{const b=document.createElement("span");b.className="ball";b.textContent="🏐";b.style.cssText=t?"right:20px;bottom:-16px":"left:20px;top:-16px";$("play").append(b);return b});
+const cards=squads.map((s,t)=>s.map(p=>{
+  const d=document.createElement("div");d.className="pl";d.innerHTML=`<button class="face"></button><button class="sub">SUB</button>`;
+  const[f,sb]=d.children;f.textContent=p.name;f.style.background=COL[p.pos];
+  f.onclick=()=>{sel=p;draw();$("info").innerHTML=`<h4>Player Info</h4><p><b>${p.name}</b></p><p>№${p.no}</p><p>Position: ${p.pos}</p><p>${p.h} cm</p><p>Sample player</p>`};
+  f.onmouseenter=()=>pulse(p,true);f.onmouseleave=()=>pulse(p,p===sel);
+  sb.onclick=()=>sub(p);$("r"+(t+1)).append(d);return{p,sb}}));
+function pulse(p,on){const i=G.z[p.t].indexOf(p);if(i>=0)icons[p.t*6+i].classList.toggle("pulse",on)}
+function sub(p){
+  if(!pend){pend=p;return draw()}
+  if(pend===p){pend=null;return draw()}
+  const a=pend;pend=null;
+  if(a.t!==p.t){show("<p>Substitutions must be between two players on the same team.</p>");return draw()}
+  const z=G.z[p.t],i=z.indexOf(a),j=z.indexOf(p);
+  if(i<0&&j<0){show("<p>At least one of the two selected players must currently be on court.</p>");return draw()}
+  if(i>=0)z[i]=p;if(j>=0)z[j]=a;hist=[];draw();
+}
+function draw(){
+  G.z.forEach((z,t)=>z.forEach((p,i)=>{const d=icons[t*6+i];d.textContent=p.no;d.style.background=COL[p.pos];d.classList.toggle("pulse",p===sel)}));
+  cards.flat().forEach(({p,sb})=>{sb.classList.toggle("on",p===pend);sb.textContent=p===pend?"CANCEL":"SUB"});
+  for(const t of[0,1]){$("s"+(t+1)).textContent=G.score[t];$("t"+(t+1)).textContent="SETS: "+G.sets[t];$("st"+(t+1)).textContent=G.status[t];balls[t].hidden=G.serve!==t}
+  $("srv").textContent=G.serve?"►":"◄";
+  const fresh=!G.over&&!G.score[0]&&!G.score[1];
+  for(const id of["swap","rot1","rot2"])$(id).style.visibility=fresh?"visible":"hidden";
+}
+$("add1").onclick=()=>point(0);$("add2").onclick=()=>point(1);$("undo").onclick=undo;
+$("swap").onclick=()=>{G.serve=1-G.serve;draw()};
+[0,1].forEach(t=>$("rot"+(t+1)).onclick=()=>{if(G.bench[t]){const i=G.z[t].indexOf(lib(t));if(i>=0)G.z[t][i]=G.bench[t];G.bench[t]=null}rotate(G.z[t]);initialLibero(t);draw()});
+$("rs").onclick=()=>{show('<p>Reset the entire match?</p><button id="yes" style="margin-right:8px">Yes, reset</button>');$("mok").textContent="OK";$("yes").onclick=()=>{reset();draw();$("msg").style.display="none"}};
+reset();draw();
+
+document.querySelector(".top .cvbtn").onclick=()=>$("cv").showModal();
+/* ---- fit and parallax ---- */
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fit(){document.querySelectorAll(".stage").forEach(s=>s.firstElementChild.style.zoom=Math.max(.65,Math.min(1,(s.clientWidth-30)/900)))}
+addEventListener("resize",fit);fit();
+if(!calm){
+  addEventListener("pointermove",e=>{document.body.style.setProperty("--mx",e.clientX+"px");document.body.style.setProperty("--my",e.clientY+"px")});
+  document.querySelectorAll(".stage").forEach(s=>{const w=s.firstElementChild;
+    s.onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;w.style.transform=`rotateY(${x*5}deg) rotateX(${-y*4}deg)`};
+    s.onpointerleave=()=>w.style.transform=""});
+}
+</script></body></html>
