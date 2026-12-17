@@ -61,7 +61,7 @@ main{padding:64px 0}section{margin-bottom:80px;scroll-margin-top:24px}
 .code textarea{background:transparent;color:transparent;caret-color:#000;resize:none;width:100%}
 #con{margin:6px;height:150px;overflow:auto;background:#e4e4e4;border:1px solid #999;padding:8px;font:13px/18px Consolas,Menlo,monospace;white-space:pre-wrap}
 #dlg{display:none;margin:6px;padding:8px;background:#fff;border:2px solid #0078d7;gap:8px;align-items:center}#dlg input{flex:1}
-.c{color:gray;font-style:italic}.s{color:green}.p{color:purple}.a{color:#ff69b4}.o{color:#ff8c00}.b{color:#00008b}.t{color:#008b8b}.r{color:#8b0000}
+.c{color:gray;font-style:italic}.s{color:green}.p{color:purple}.a{color:#b0266f}.o{color:#a14f00}.b{color:#00008b}.t{color:#008b8b}.r{color:#8b0000}
 
 /* Volleyball tracker */
 #vb{background:#12151a;color:#fff;font:13px "Segoe UI",system-ui,sans-serif}#vb .bar{background:#fff;color:#000}
@@ -85,24 +85,29 @@ main{padding:64px 0}section{margin-bottom:80px;scroll-margin-top:24px}
 #info p{font-size:17px;margin:8px 0}
 #msg{display:none;position:absolute;inset:80px 180px;background:#f0f0f0;color:#000;padding:16px;overflow:auto;z-index:5;box-shadow:0 10px 40px #000}
 #msg pre{font-size:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:8px;top:-60px;z-index:50;background:var(--accent);color:#0f172a;padding:8px 14px;border-radius:4px}.skip:focus{top:8px}
+footer{font-size:.8rem;border-top:1px solid #334155;padding:20px 0 40px}
+@media(prefers-reduced-motion:reduce){.ic{transition:none}.ic.pulse{animation:none;border-color:#3f3f3f}}
 </style></head><body>
-<div class="rail social">
-<a href="https://github.com/Kechaev" target="_blank" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
-<a href="https://www.linkedin.com/in/ivankechaev" target="_blank" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-<a href="https://www.instagram.com/ivan_kechaev/" target="_blank" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-<a href="https://www.youtube.com/@vketchup" target="_blank" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-<a href="https://t.me/IvanKechaev" target="_blank" aria-label="Telegram" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
-<a href="https://discord.com/users/1135884113891573790" target="_blank" aria-label="Discord" title="Discord"><i class="fa-brands fa-discord"></i></a>
-</div>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="rail social" aria-label="Social links">
+<a href="https://github.com/Kechaev" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+<a href="https://www.linkedin.com/in/ivankechaev" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+<a href="https://www.instagram.com/ivan_kechaev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+<a href="https://www.youtube.com/@vketchup" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+<a href="https://t.me/IvanKechaev" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a>
+<a href="https://discord.com/users/1135884113891573790" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
+</nav>
 <div class="rail mail"><span>VKechaevv@gmail.com</span></div>
 <header class="top"><a class="mono" href="#home">&lt;IK/&gt;</a><nav>
 <a href="#about"><b>00.</b> About</a><a href="#ketchup"><b>01.</b> Ketchup</a><a href="#volley"><b>02.</b> Volleyball</a><a href="#experience"><b>03.</b> Experience</a><a href="#contact"><b>04.</b> Contact</a>
-<button class="cvbtn">Resume</button></nav></header>
-<dialog id="cv"><form method="dialog"><button class="cvclose">Close</button></form>
-<h2>Ivan Kechaev</h2><p>Bishop's Stortford | <a>+44 7724 226542</a> | <a href="mailto:Vkechaevv@gmail.com">VKechaevv@gmail.com</a> | <a ref="https://www.github.com/Kechaev" target="_blank">github.com/Kechaev</a> | <a ref="https://www.linkedin.com/in/ivankechaev/ target="_blank>linkedin.com/in/ivankechaev/</a></p>
+<button class="cvbtn">View CV</button></nav></header>
+<dialog id="cv" aria-labelledby="cvh"><form method="dialog"><button class="cvclose">Close</button></form>
+<h2 id="cvh">Ivan Kechaev</h2><p><a href="mailto:vkechaevv@gmail.com">VKechaevv@gmail.com</a> | <a href="https://github.com/Kechaev" target="_blank" rel="noopener noreferrer">github.com/Kechaev</a> | <a href="https://www.linkedin.com/in/ivankechaev/" target="_blank" rel="noopener noreferrer">linkedin.com/in/ivankechaev</a></p>
 <h3>Profile</h3><p>Second-year Computer Science student seeking a summer 2027 internship.</p>
 <h3>Education</h3><p><b>BSc Computer Science</b>, University of Southampton, 2025-2028. Year 1: 2:1<br><b>Modules</b>: Mathematics I (1:1), Programming I (2:1), Computer Systems (2:1), Data Management (1:1), Mathematics II (1:1), Programming II (1:1), Algorithmics (2:1)</p>
-<p><b>A Levels</b>, TBSHS, 2023-2025. Grades: AAA<br><b>Subjects</b>: Computer Science, Further Mathematics, Mathematics</p>
+<p><b>A-levels</b>, TBSHS, 2023-2025. Grades: AAA<br><b>Subjects</b>: Computer Science, Further Mathematics, Mathematics</p>
 
 <h3>Technical skills</h3>
 <p><b>Languages: </b>C#, Python, Java, JavaScript, Haskell, C, Markup, LaTeX</p>
@@ -118,18 +123,19 @@ main{padding:64px 0}section{margin-bottom:80px;scroll-margin-top:24px}
 <p><b>Front Counter Worker</b>, McDonald's, Stansted Airport, Dec 2023 - May 2024</p><ul><li>Served customers accurately during busy periods, whilst working as a team with other co-workers.</li><li>Handled cash-based transactions, handled customer complaints and resolved customer queries.</li></ul></dialog>
 
 <div class="wrap">
-<main>
-<section id="home" class="layer hero"><div class="photo"><img width="370" src="images/SecondRSSNight2026Photo.jpg" alt="Formal Image" style="border-radius: 10px;"></div>
+<main id="main" tabindex="-1">
+<section id="home" class="layer hero"><div class="photo"><img width="370" src="images/SecondRSSNight2026Photo.jpg" alt="Portrait of Ivan Kechaev" style="border-radius: 10px;"></div>
 <div class="over"><p class="mono">Hi, my name is</p><h1>Ivan Kechaev.</h1><h2 class="tl">I built my own programming language.</h2><p>I'm a Computer Science student looking for a summer 2027 internship.</p><p><a class="cvbtn" href="#ketchup">Try it out</a></p></div></section>
 
-<section id="about" class="layer about"><div class="photo"><img width="360" src="images/RussiaEstoniaRiverBorderPhoto.jpg" alt="Informal Image" style="border-radius: 10px;"></div>
-<div class="over"><h2 class="num"><b>00.</b> About me</h2><p>I am a Russian Computer Science student studing at the University of Southampton at the moment. I am deeply passionate about furthering myself in the IT sphere.</p><p>I built Ketchup, a programming language and IDE in C#. I've also made a volleyball match tracker using the WPF framework. Both are playable below.</p></div></section>
+<section id="about" class="layer about"><div class="photo"><img width="360" src="images/RussiaEstoniaRiverBorderPhoto.jpg" alt="Ivan Kechaev by the river on the Russia–Estonia border" style="border-radius: 10px;"></div>
+<div class="over"><h2 class="num"><b>00.</b> About me</h2><p>I am a Russian Computer Science student studying at the University of Southampton at the moment. I am deeply passionate about furthering myself in the IT sphere.</p><p>I built Ketchup, a programming language and IDE in C#. I've also made a volleyball match tracker using the WPF framework. Both are playable below.</p></div></section>
 
 <section id="ketchup"><h2 class="num"><b>01.</b> Ketchup: language and IDE</h2><span class="tag">C#</span><span class="tag">Windows Forms</span><span class="tag">A-level NEA</span>
-<p>A beginner-friendly language with English-like syntax, syntax highlighting and plain error messages.</p>
+<p>A year long A-Level project, focusing on improving the transition from block-based programming languages, like Google Blockly and Scratch, to more advanced and versatile text-based languages, typically Python in Year 7-9. The project had two main parts: Custom programming language "Ketchup" and a custom built IDE to house it. The demo below demonstrates a light version of both.</p>
+<p>Ketchup is an imperative, text-based programming language with English-like syntax, its specifically designed to help KS3 students move from block-based languages to text-based languages. The programs are translated into custom intermediate code, that runs on a stack-based VM. It supports variables, lists, selection, loops, input and output, functions and other features. It reduces the amount of boiler plate code required and can accommodate automatic type declaration. The IDE comes with a built-in syntax highlighter and a custom build intellisense (not present in demo), which is built of the Levenshtein algorithmn with certain optimisations for faster run time.</p>
 <p class="note">Converted from C# (WinForms) to the web by Claude. This demo covers the core language; functions and some IDE features are not included, and behaviour may differ from the original.</p>
 <div class="stage"><div class="win" id="ide">
-<div class="bar"><span>🍅 Ketchup IDE</span><span>— ▢ ✕</span></div>
+<div class="bar"><span><span aria-hidden="true">🍅 </span>Ketchup IDE</span><span aria-hidden="true">— ▢ ✕</span></div>
 <div class="menu"><button id="go">▶ Run</button><button id="stop">■ Stop</button><button id="clr">Clear console</button><select id="ex" aria-label="Example program"></select></div>
 <div class="ed"><div id="gut"></div><div class="code"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" aria-label="Ketchup code"></textarea></div></div>
 <form id="dlg"><b id="q"></b><input id="ans" aria-label="Program input"><button>OK</button></form>
@@ -137,32 +143,40 @@ main{padding:64px 0}section{margin-bottom:80px;scroll-margin-top:24px}
 </div></div></section>
 
 <section id="volley"><h2 class="num"><b>02.</b> Volleyball match tracker</h2><span class="tag">C#</span><span class="tag">WPF</span>
-<p>Tracks scores, sets, serve, rotations, libero swaps and substitutions.</p>
-<p class="note">Converted from C# (WPF) to the web by Claude. Players here are made up, and photos and flags are left out.</p>
+<p>Small summer project that is responsible for tracking scores and rotations in a live volleyball game. It has built in edge-cases for the complex libero rotation ruleset. It could hypothetically function as the scorecard and significantly reduce the workload of the scorer and assistant scorer referees in an official game.</p>
+<p class="note">Converted from C# (WPF) to the web by Claude. Player names are those of real volleyball players; shirt numbers, positions and heights are sample data. Photos and flags are left out.</p>
 <div class="stage"><div class="win" id="vb">
-<div class="bar"><span>MainWindow</span><span>— ▢ ✕</span></div>
+<div class="bar"><span>MainWindow</span><span aria-hidden="true">— ▢ ✕</span></div>
 <div class="menu"><label>Match format <select id="fmt"><option value="3">Best of 5</option><option value="2">Best of 3</option></select></label><label><input type="checkbox" id="to15" checked> Final set to 15</label><label><input type="checkbox" id="cap"> Cap score at 30</label></div>
-<div class="score"><button id="rs" title="Reset match">×</button><div class="mid">
+<div class="score"><button id="rs" aria-label="Reset match" title="Reset match">×</button><div class="mid">
 <span></span><b>TEAM 1<div class="st" id="st1"></div></b><span></span><b>TEAM 2<div class="st" id="st2"></div></b><span></span>
 <button id="add1" aria-label="Point to team 1">+1</button><span class="big" id="s1"></span><span>-</span><span class="big" id="s2"></span><button id="add2" aria-label="Point to team 2">+1</button>
 <span></span><b id="t1"></b><span></span><b id="t2"></b><span></span>
-<span></span><span></span><span id="srv" style="color:#e04040"></span><span></span><span></span></div>
-<button id="undo" title="Undo last point">⟲</button></div>
+<span></span><span></span><span id="srv" aria-hidden="true" style="color:#e04040"></span><span></span><span></span></div>
+<button id="undo" aria-label="Undo last point" title="Undo last point">⟲</button></div>
 <div class="cols">
 <div class="side"><h4>Team 1</h4><div class="roster" id="r1"></div><h4>Team 2</h4><div class="roster" id="r2"></div></div>
-<div class="courtbg"><button id="swap" title="Swap first serve" style="position:absolute;top:10px;right:10px;width:34px;height:34px">🏐</button>
-<div class="outer"><div class="lines"></div><div class="play" id="play"><i style="top:33.3%"></i><i style="top:50%;height:3px;margin-top:-1px"></i><i style="top:66.6%"></i></div>
-<button id="rot1" title="Rotate team 1" style="position:absolute;left:0;top:12px;width:24px">⟳</button><button id="rot2" title="Rotate team 2" style="position:absolute;right:0;bottom:12px;width:24px">⟳</button></div></div>
+<div class="courtbg"><button id="swap" aria-label="Swap first serve" title="Swap first serve" style="position:absolute;top:10px;right:10px;width:34px;height:34px">🏐</button>
+<div class="outer"><div class="lines"></div><div class="play" id="play" aria-hidden="true"><i style="top:33.3%"></i><i style="top:50%;height:3px;margin-top:-1px"></i><i style="top:66.6%"></i></div>
+<button id="rot1" aria-label="Rotate team 1" title="Rotate team 1" style="position:absolute;left:0;top:12px;width:24px">⟳</button><button id="rot2" aria-label="Rotate team 2" title="Rotate team 2" style="position:absolute;right:0;bottom:12px;width:24px">⟳</button></div></div>
 <div class="side" id="info"><h4>Player Info</h4><p>Click a player.</p></div>
 </div>
-<div id="msg"><div id="mtxt"></div><button id="mok">OK</button></div>
+<div class="sr" id="say" role="status"></div><div class="sr" id="court"></div>
+<div id="msg" role="alertdialog" aria-labelledby="mtxt"><div id="mtxt"></div><button id="mok">OK</button></div>
 </div></div></section>
 
 <section id="experience"><h2 class="num"><b>03.</b> Experience</h2>
-<h3>Delivery Expert, Domino's</h3><p>Delivered orders, resolved order errors with customers and closed the store.</p>
-<h3>Assistant Primary School Teacher</h3><p>Delivered a Year 4 ICT lesson and helped in Year 2 lessons. Learnt to better explain technical concepts to non-technical people.</p></section>
-<section id="contact"><h2 class="num"><b>04.</b> Contact</h2><p>Phone №: <a ref="">+44 7724 226542</a></p><p>Email: <a href="mailto:vkechaevv@gmail.com">VKechaevv@gmail.com</a></section>
-</main></div>
+<h3><b>Delivery Expert</b>, Domino's Pizza, Jun 2026 - Aug 2026</h3><ul><li>Served customers accurately during busy periods, whilst working as a team with other co-workers.</li><li>Handled cash-based transactions, handled customer complaints and resolved customer queries.</li></ul>
+<h3><b>Assistant Primary School Teacher</b>, Hillmead Primary School, Work Experience 2024</h3><ul><li>Delivered an ICT lesson to a Year 4 class, explaining basic sequential thinking and reasoning.</li><li>Supported pupils in Year 2 lessons, helping them with maths and other subjects.</li><li>Demonstrated a good ability to explain technical ideas to non-technical people.</li></ul>
+<h3><b>Front Counter Worker</b>, McDonald's, Stansted Airport, Dec 2023 - May 2024</h3><ul><li>Served customers accurately during busy periods, whilst working as a team with other co-workers.</li><li>Handled cash-based transactions, handled customer complaints and resolved customer queries.</li></ul>
+</section>
+<section id="contact"><h2 class="num"><b>04.</b> Contact</h2><p>Email: <a href="mailto:vkechaevv@gmail.com">VKechaevv@gmail.com</a></p></section>
+</main>
+<footer id="privacy"><h2>Privacy notice</h2>
+<p>This site is run by Ivan Kechaev. It sets no cookies and uses no analytics or forms.</p>
+<p>Icons load from cdnjs (Cloudflare), and the company hosting this site may keep server logs. Both receive technical details such as your IP address.</p>
+<p>If you email me, I use your address and message only to reply and follow up, and delete them when no longer needed. You can ask to see, correct or delete them by emailing <a href="mailto:vkechaevv@gmail.com">VKechaevv@gmail.com</a>. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">Information Commissioner's Office</a>.</p>
+<p>Links to other sites are covered by their own privacy notices.</p></footer></div>
 <script>
 // Browser re-implementation of a subset of Ketchup
 const KEYWORDS=new Set("CREATE SET ADD TAKE AWAY MULTIPLY DIVIDE GET THE REMAINDER OF IF ELSE COUNT WITH FROM GOING UP DOWN BY WHILE DO REPEAT TO THEN INPUT MESSAGE OR AND NOT END PRINT RETURN TIMES DIVIDED RAISE POWER REMOVE SORT SWAP LENGTH EQUAL GREATER LESS THAN TRUE FALSE FOR EACH IN AS FUNCTION PROCEDURE INPUTS".split(" "));
@@ -381,14 +395,14 @@ function point(t){
   draw();
 }
 function undo(){const r=hist.pop();if(!r)return;Object.assign(G,{score:r.score,serve:r.serve,status:r.status,log:r.log,z:r.z.map((z,t)=>z.map(i=>squads[t][i])),bench:r.bench.map((i,t)=>i<0?null:squads[t][i])});draw()}
-function show(html,yes){$("mtxt").innerHTML=html;$("msg").style.display="block";$("mok").onclick=()=>{$("msg").style.display="none"}}
+function show(html,yes){$("mtxt").innerHTML=html;$("msg").style.display="block";$("mok").focus({preventScroll:true});$("mok").onclick=()=>{$("msg").style.display="none"}}
 const icons=[];
 for(let t=0;t<2;t++)for(let i=0;i<6;i++){const d=document.createElement("div");d.className="ic";d.style.left=POS[t][i][0]+"%";d.style.top=POS[t][i][1]+"%";$("play").append(d);icons.push(d)}
 const balls=[0,1].map(t=>{const b=document.createElement("span");b.className="ball";b.textContent="🏐";b.style.cssText=t?"right:20px;bottom:-16px":"left:20px;top:-16px";$("play").append(b);return b});
 const cards=squads.map((s,t)=>s.map(p=>{
   const d=document.createElement("div");d.className="pl";d.innerHTML=`<button class="face"></button><button class="sub">SUB</button>`;
   const[f,sb]=d.children;f.textContent=p.name;f.style.background=COL[p.pos];
-  f.onclick=()=>{sel=p;draw();$("info").innerHTML=`<h4>Player Info</h4><p><b>${p.name}</b></p><p>№${p.no}</p><p>Position: ${p.pos}</p><p>${p.h} cm</p><p>Sample player</p>`};
+  f.onclick=()=>{sel=p;draw();$("info").innerHTML=`<h4>Player Info</h4><p><b>${p.name}</b></p><p>№${p.no}</p><p>Position: ${p.pos}</p><p>${p.h} cm</p><p>Sample data</p>`};
   f.onmouseenter=()=>pulse(p,true);f.onmouseleave=()=>pulse(p,p===sel);
   sb.onclick=()=>sub(p);$("r"+(t+1)).append(d);return{p,sb}}));
 function pulse(p,on){const i=G.z[p.t].indexOf(p);if(i>=0)icons[p.t*6+i].classList.toggle("pulse",on)}
@@ -401,9 +415,15 @@ function sub(p){
   if(i<0&&j<0){show("<p>At least one of the two selected players must currently be on court.</p>");return draw()}
   if(i>=0)z[i]=p;if(j>=0)z[j]=a;hist=[];draw();
 }
+function describe(){
+  const text=`Team 1: ${G.score[0]} points, ${G.sets[0]} sets. Team 2: ${G.score[1]} points, ${G.sets[1]} sets. Team ${G.serve+1} serving. ${G.status.filter(Boolean).join(" ")}`;
+  if($("say").textContent!==text)$("say").textContent=text;
+  $("court").textContent=G.z.map((z,t)=>`Team ${t+1} on court: `+z.map((q,i)=>`position ${i+1}, ${q.name}, ${q.pos}`).join("; ")).join(". ");
+}
 function draw(){
   G.z.forEach((z,t)=>z.forEach((p,i)=>{const d=icons[t*6+i];d.textContent=p.no;d.style.background=COL[p.pos];d.classList.toggle("pulse",p===sel)}));
-  cards.flat().forEach(({p,sb})=>{sb.classList.toggle("on",p===pend);sb.textContent=p===pend?"CANCEL":"SUB"});
+  cards.flat().forEach(({p,sb})=>{sb.classList.toggle("on",p===pend);sb.textContent=p===pend?"CANCEL":"SUB";sb.setAttribute("aria-label",(p===pend?"Cancel substitution of ":"Substitute ")+p.name+", team "+(p.t+1))});
+  describe();
   for(const t of[0,1]){$("s"+(t+1)).textContent=G.score[t];$("t"+(t+1)).textContent="SETS: "+G.sets[t];$("st"+(t+1)).textContent=G.status[t];balls[t].hidden=G.serve!==t}
   $("srv").textContent=G.serve?"►":"◄";
   const fresh=!G.over&&!G.score[0]&&!G.score[1];
